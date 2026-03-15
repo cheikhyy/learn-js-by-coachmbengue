@@ -1,0 +1,687 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8f9ff;--white:#fff;--dark:#1a1d2e;--muted:#6b7280;
+  --purple:#7c6af7;--purple-l:#ede9fe;--purple-d:#5b4fd4;
+  --teal:#0ea5a0;--teal-l:#ccfbf1;
+  --amber:#f59e0b;--amber-l:#fef3c7;
+  --green:#10b981;--green-l:#d1fae5;
+  --red:#ef4444;--red-l:#fee2e2;
+  --blue:#3b82f6;--blue-l:#dbeafe;
+  --font:'Nunito',sans-serif;--mono:'JetBrains Mono',monospace;
+  --r:12px;--r2:8px;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--dark);min-height:500px}
+
+/* NAV */
+.nav{background:var(--white);border-bottom:2px solid var(--purple-l);padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:17px;font-weight:900;color:var(--purple);margin-right:6px}
+.logo span{color:var(--amber)}
+.nbtns{display:flex;gap:6px;flex-wrap:wrap}
+.nbtn{padding:7px 13px;border-radius:20px;border:2px solid var(--purple-l);font-size:12px;font-weight:700;cursor:pointer;background:var(--white);color:var(--muted);font-family:var(--font);transition:all .15s;display:flex;align-items:center;gap:5px}
+.nbtn:hover{border-color:var(--purple);color:var(--purple)}
+.nbtn.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.nbtn .num{background:rgba(255,255,255,.3);width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px}
+.nbtn:not(.on) .num{background:var(--purple-l);color:var(--purple)}
+
+/* MAIN */
+.main{max-width:100%;padding:16px;display:flex;flex-direction:column;gap:14px}
+
+/* LECON CARD */
+.lecon{background:var(--white);border-radius:var(--r);border:2px solid var(--purple-l);overflow:hidden;display:none}
+.lecon.on{display:block}
+
+/* HEADER LECON */
+.lhdr{padding:16px 18px;display:flex;align-items:flex-start;gap:12px;border-bottom:2px solid var(--purple-l)}
+.licon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.linfo{}
+.ltag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin-bottom:3px}
+.ltitle{font-size:17px;font-weight:900;color:var(--dark);margin-bottom:3px}
+.lsub{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* STEPS inside a lesson */
+.steps{display:flex;gap:0;flex-direction:column}
+
+.step{border-bottom:2px solid var(--purple-l)}
+.step:last-child{border-bottom:none}
+
+.step-hdr{padding:12px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;transition:background .15s}
+.step-hdr:hover{background:var(--purple-l)}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--purple);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-title{font-size:13.5px;font-weight:800;flex:1}
+.step-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px}
+.badge-explain{background:var(--blue-l);color:var(--blue)}
+.badge-code{background:var(--purple-l);color:var(--purple)}
+.badge-try{background:var(--amber-l);color:var(--amber)}
+.badge-correct{background:var(--green-l);color:var(--green)}
+.step-arrow{color:var(--muted);font-size:11px;transition:transform .2s}
+.step-arrow.open{transform:rotate(90deg)}
+
+.step-body{display:none;padding:14px 18px 16px;border-top:1px solid var(--purple-l)}
+.step-body.open{display:block}
+
+/* EXPLAIN */
+.explain-txt{font-size:13.5px;line-height:1.85;color:#374151;margin-bottom:10px}
+.explain-txt b{color:var(--purple);font-weight:800}
+.explain-txt .highlight{background:var(--purple-l);color:var(--purple-d);padding:1px 5px;border-radius:4px;font-family:var(--mono);font-size:12px}
+
+.meta-box{background:var(--amber-l);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 13px;margin:10px 0;font-size:12.5px;line-height:1.7;color:#78350f}
+.meta-box b{color:#92400e;font-weight:800}
+.meta-box .meta-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);margin-bottom:5px}
+
+.goal-box{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:10px 13px;margin:10px 0;font-size:12.5px;color:#134e4a;line-height:1.7}
+.goal-box b{font-weight:800}
+
+/* CODE DISPLAY */
+.code-block{background:#1e2030;border-radius:8px;padding:13px 15px;margin:10px 0;font-family:var(--mono);font-size:12px;line-height:1.85;overflow-x:auto;position:relative}
+.code-block .cb-label{position:absolute;top:7px;right:10px;font-size:9px;font-weight:700;color:#4a5568;letter-spacing:.06em;text-transform:uppercase}
+.cb-line{display:block;white-space:pre}
+.kw{color:#c792ea}.fn{color:#82aaff}.str{color:#c3e88d}.num{color:#f78c6c}.cmt{color:#546e7a;font-style:italic}.op{color:#89ddff}.var{color:#eeffff}.prop{color:#ffcb6b}
+
+/* EDITABLE CODE */
+.editor-wrap{position:relative;margin:10px 0}
+.code-editor{width:100%;background:#1e2030;color:#eeffff;border:2px solid #3d4466;border-radius:8px;padding:13px 15px;font-family:var(--mono);font-size:12px;line-height:1.85;resize:vertical;min-height:120px;outline:none;tab-size:2;transition:border-color .2s;font-weight:500}
+.code-editor:focus{border-color:var(--purple)}
+.run-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.btn-run{padding:8px 18px;background:var(--purple);color:#fff;border:none;border-radius:20px;font-size:13px;font-weight:800;font-family:var(--font);cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:6px}
+.btn-run:hover{background:var(--purple-d)}
+.btn-run::before{content:'▶';font-size:9px}
+.btn-reset{padding:8px 14px;background:var(--white);color:var(--muted);border:2px solid #e5e7eb;border-radius:20px;font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer}
+.btn-reset:hover{border-color:var(--muted);color:var(--dark)}
+
+/* OUTPUT */
+.output-box{background:#0f1117;border-radius:8px;padding:11px 14px;margin-top:8px;min-height:44px;display:none}
+.output-box.show{display:block}
+.out-label{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4a5568;margin-bottom:6px}
+.out-line{font-family:var(--mono);font-size:12px;line-height:1.7;padding:1px 0}
+.out-line.ok{color:#6ee7b7}
+.out-line.err{color:#fca5a5}
+.out-line.preview{color:#93c5fd}
+
+/* FEEDBACK */
+.feedback-area{margin-top:10px}
+.fb-btn{padding:8px 16px;border-radius:20px;border:none;font-size:12.5px;font-weight:700;font-family:var(--font);cursor:pointer;margin:4px 4px 4px 0;transition:all .15s}
+.fb-ok{background:var(--green-l);color:#065f46}
+.fb-ok:hover{background:#a7f3d0}
+.fb-ko{background:#f3f4f6;color:var(--muted)}
+.fb-ko:hover{background:#e5e7eb;color:var(--dark)}
+.fb-result{padding:10px 13px;border-radius:8px;margin-top:8px;font-size:13px;line-height:1.6;display:none}
+.fb-result.ok{background:var(--green-l);color:#064e3b;border:1.5px solid #6ee7b7}
+.fb-result.ko{background:var(--red-l);color:#7f1d1d;border:1.5px solid #fca5a5}
+.fb-result.show{display:block}
+
+/* QUIZ */
+.quiz-q{font-size:13.5px;font-weight:700;color:var(--dark);margin-bottom:10px;line-height:1.5}
+.quiz-opts{display:flex;flex-direction:column;gap:7px}
+.qopt{padding:10px 14px;background:var(--bg);border:2px solid #e5e7eb;border-radius:8px;font-size:13px;font-family:var(--font);cursor:pointer;text-align:left;font-weight:600;transition:all .15s;color:var(--dark)}
+.qopt:hover:not(:disabled){border-color:var(--purple);background:var(--purple-l);color:var(--purple)}
+.qopt.good{background:var(--green-l);border-color:var(--green);color:#065f46}
+.qopt.bad{background:var(--red-l);border-color:var(--red);color:#7f1d1d}
+.quiz-fb{margin-top:10px;padding:10px 13px;border-radius:8px;font-size:13px;font-weight:700;line-height:1.5;display:none}
+.quiz-fb.ok{background:var(--green-l);color:#064e3b;border:1.5px solid #6ee7b7;display:block}
+.quiz-fb.ko{background:var(--red-l);color:#7f1d1d;border:1.5px solid #fca5a5;display:block}
+
+/* PREVIEW MINI */
+.preview-frame{width:100%;height:200px;border:2px solid #e5e7eb;border-radius:8px;background:#fff;margin-top:8px}
+
+/* NEXT BTN */
+.next-wrap{padding:12px 18px;background:var(--purple-l);border-top:2px solid var(--purple-l);display:flex;justify-content:flex-end}
+.btn-next{padding:9px 22px;background:var(--purple);color:#fff;border:none;border-radius:20px;font-size:13px;font-weight:800;font-family:var(--font);cursor:pointer;transition:all .15s}
+.btn-next:hover{background:var(--purple-d)}
+
+/* PROGRESS */
+.progress{padding:10px 18px;background:var(--white);border-bottom:2px solid var(--purple-l);display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:7px;background:var(--purple-l);border-radius:10px;overflow:hidden}
+.prog-fill{height:100%;background:var(--purple);border-radius:10px;transition:width .4s}
+.prog-txt{font-size:11px;font-weight:800;color:var(--purple);white-space:nowrap}
+</style>
+
+<div class="nav">
+  <div class="logo">JS<span>.</span>Fun</div>
+  <div class="nbtns" id="nbtns"></div>
+</div>
+
+<div class="main" id="main"></div>
+
+<script>
+const LESSONS = [
+{
+  id:1, icon:'📦', color:'#ede9fe', iconColor:'#7c6af7',
+  tag:'Leçon 1', title:'Les variables', sub:'Stocker des informations dans ton code',
+  steps:[
+    {
+      type:'explain', title:'C\'est quoi une variable ?', badge:'Explication',
+      content: function(){
+        return `
+<div class="explain-txt">
+  En JavaScript, une <b>variable</b>, c'est comme une <b>boîte</b> dans laquelle tu ranges une valeur.<br><br>
+  Tu donnes un <b>nom</b> à cette boîte, et tu peux retrouver ou changer son contenu à tout moment.
+</div>
+<div class="meta-box">
+  <div class="meta-title">🧠 Métaphore</div>
+  Imagine que tu as des tiroirs dans ton bureau. Sur chaque tiroir, tu colles une étiquette :<br>
+  <b>"prénom"</b>, <b>"âge"</b>, <b>"ville"</b>...<br>
+  Tu mets une valeur dedans, et tu peux l'ouvrir quand tu veux !
+</div>
+<div class="goal-box">
+  <b>🎯 Ce que tu vas apprendre :</b><br>
+  • Créer une variable avec <span class="highlight">let</span><br>
+  • Créer une constante avec <span class="highlight">const</span><br>
+  • Afficher une valeur avec <span class="highlight">console.log()</span>
+</div>`;
+      }
+    },
+    {
+      type:'code', title:'Voici le code à comprendre', badge:'Exemple',
+      content: function(){
+        return `
+<div class="explain-txt">Regarde bien chaque ligne. Lis les commentaires (après <span class="highlight">//</span>) :</div>
+<div class="code-block">
+<span class="cb-label">script.js</span>
+<span class="cb-line"><span class="cmt">// let = une boîte qu'on peut changer</span></span>
+<span class="cb-line"><span class="kw">let</span> <span class="var">prenom</span> <span class="op">=</span> <span class="str">"Fatou"</span><span class="op">;</span></span>
+<span class="cb-line"><span class="kw">let</span> <span class="var">age</span> <span class="op">=</span> <span class="num">20</span><span class="op">;</span></span>
+<span class="cb-line"></span>
+<span class="cb-line"><span class="cmt">// const = une boîte qu'on NE change pas</span></span>
+<span class="cb-line"><span class="kw">const</span> <span class="var">ville</span> <span class="op">=</span> <span class="str">"Dakar"</span><span class="op">;</span></span>
+<span class="cb-line"></span>
+<span class="cb-line"><span class="cmt">// Afficher dans la console</span></span>
+<span class="cb-line"><span class="fn">console</span><span class="op">.</span><span class="prop">log</span><span class="op">(</span><span class="var">prenom</span><span class="op">);</span>  <span class="cmt">// Fatou</span></span>
+<span class="cb-line"><span class="fn">console</span><span class="op">.</span><span class="prop">log</span><span class="op">(</span><span class="var">age</span><span class="op">);</span>     <span class="cmt">// 20</span></span>
+<span class="cb-line"><span class="fn">console</span><span class="op">.</span><span class="prop">log</span><span class="op">(</span><span class="var">ville</span><span class="op">);</span>   <span class="cmt">// Dakar</span></span>
+<span class="cb-line"></span>
+<span class="cb-line"><span class="cmt">// Template literal : mélanger texte + variable</span></span>
+<span class="cb-line"><span class="fn">console</span><span class="op">.</span><span class="prop">log</span><span class="op">(</span><span class="str">\`Bonjour \${<span class="var">prenom</span>} ! Tu as \${<span class="var">age</span>} ans.\`</span><span class="op">);</span></span>
+</div>
+<div class="explain-txt">
+  <b>Remarque :</b> les backticks <span class="highlight">\` \`</span> permettent d'insérer des variables avec <span class="highlight">\${variable}</span>.<br>
+  C'est bien plus pratique que d'écrire <span class="highlight">"Bonjour " + prenom + " !"</span>
+</div>`;
+      }
+    },
+    {
+      type:'try', title:'À toi de jouer !', badge:'Exercice',
+      editorId:'ed1',
+      defaultCode:`// Change les valeurs et clique sur Exécuter !
+let prenom = "Fatou";
+let age = 20;
+const ville = "Dakar";
+
+console.log(prenom);
+console.log(age);
+console.log(ville);
+console.log(\`Je m'appelle \${prenom}, j'ai \${age} ans et je vis à \${ville}.\`);`,
+      content: function(){
+        return `<div class="explain-txt"><b>Consigne :</b> Change <span class="highlight">prenom</span>, <span class="highlight">age</span> et <span class="highlight">ville</span> avec tes propres informations, puis clique sur <b>Exécuter</b> pour voir le résultat !</div>`;
+      },
+      run: function(code){
+        const logs=[];
+        const c=new Function('__log',code.replace(/console\.log\(/g,'__log('));
+        try{c((...a)=>logs.push({t:'ok',v:a.map(x=>String(x)).join(' ')}));}
+        catch(e){logs.push({t:'err',v:'Erreur : '+e.message});}
+        return logs;
+      }
+    },
+    {
+      type:'correct', title:'Correction', badge:'Correction',
+      content: function(){
+        return `
+<div class="explain-txt">Voici ce que tu aurais dû obtenir :</div>
+<div class="code-block">
+<span class="cb-label">Résultat dans la console</span>
+<span class="cb-line" style="color:#6ee7b7">Omar</span>
+<span class="cb-line" style="color:#6ee7b7">22</span>
+<span class="cb-line" style="color:#6ee7b7">Abidjan</span>
+<span class="cb-line" style="color:#6ee7b7">Je m'appelle Omar, j'ai 22 ans et je vis à Abidjan.</span>
+</div>
+<div class="explain-txt">
+  <b>✅ Les points clés à retenir :</b><br>
+  • <span class="highlight">let</span> pour une variable qui peut changer (<span class="highlight">age = 21;</span> est valide)<br>
+  • <span class="highlight">const</span> pour une valeur fixe (ville ne change pas)<br>
+  • <span class="highlight">\`texte \${variable}\`</span> pour mélanger texte et variables proprement
+</div>`;
+      }
+    },
+    {
+      type:'quiz', title:'Mini Quiz', badge:'Quiz',
+      q: 'Quelle est la différence entre let et const ?',
+      opts:['Les deux font exactement la même chose','let peut changer, const ne peut jamais changer','const peut changer, let ne peut pas','var est mieux que les deux'],
+      ans:1, expl:'✅ Exact ! <b>let</b> = variable modifiable. <b>const</b> = valeur fixe pour toujours. Si tu essaies de changer une const, JavaScript affiche une erreur !'
+    }
+  ]
+},
+{
+  id:2, icon:'🔧', color:'#d1fae5', iconColor:'#10b981',
+  tag:'Leçon 2', title:'Les fonctions', sub:'Créer du code réutilisable',
+  steps:[
+    {
+      type:'explain', title:'C\'est quoi une fonction ?', badge:'Explication',
+      content: function(){
+        return `
+<div class="explain-txt">
+  Une <b>fonction</b>, c'est un bloc de code qu'on <b>écrit une seule fois</b> et qu'on peut <b>utiliser autant de fois qu'on veut</b>.<br><br>
+  C'est comme une <b>télécommande</b> : tu appuies sur un bouton, et quelque chose se passe.
+</div>
+<div class="meta-box">
+  <div class="meta-title">🍳 Métaphore</div>
+  Imagine une <b>recette de cuisine</b>. Tu l'écris une fois dans un carnet. Ensuite, chaque fois que tu veux faire ce plat, tu suis la recette. Tu peux même changer les ingrédients (<b>les paramètres</b>) !
+</div>
+<div class="goal-box">
+  <b>🎯 Ce que tu vas apprendre :</b><br>
+  • Créer une fonction avec <span class="highlight">function</span><br>
+  • Donner des <span class="highlight">paramètres</span> à une fonction<br>
+  • Renvoyer un résultat avec <span class="highlight">return</span><br>
+  • <b>Appeler</b> une fonction
+</div>`;
+      }
+    },
+    {
+      type:'code', title:'Voici le code à comprendre', badge:'Exemple',
+      content: function(){
+        return `
+<div class="code-block">
+<span class="cb-label">script.js</span>
+<span class="cb-line"><span class="cmt">// Créer une fonction</span></span>
+<span class="cb-line"><span class="kw">function</span> <span class="fn">direBonjour</span><span class="op">(</span><span class="var">prenom</span><span class="op">) {</span></span>
+<span class="cb-line">  <span class="kw">return</span> <span class="str">\`Bonjour \${<span class="var">prenom</span>} !\`</span><span class="op">;</span></span>
+<span class="cb-line"><span class="op">}</span></span>
+<span class="cb-line"></span>
+<span class="cb-line"><span class="cmt">// Appeler la fonction (l'utiliser)</span></span>
+<span class="cb-line"><span class="fn">console</span><span class="op">.</span><span class="prop">log</span><span class="op">(</span><span class="fn">direBonjour</span><span class="op">(</span><span class="str">"Awa"</span><span class="op">));</span>   <span class="cmt">// Bonjour Awa !</span></span>
+<span class="cb-line"><span class="fn">console</span><span class="op">.</span><span class="prop">log</span><span class="op">(</span><span class="fn">direBonjour</span><span class="op">(</span><span class="str">"Omar"</span><span class="op">));</span>  <span class="cmt">// Bonjour Omar !</span></span>
+<span class="cb-line"></span>
+<span class="cb-line"><span class="cmt">// Fonction avec plusieurs paramètres</span></span>
+<span class="cb-line"><span class="kw">function</span> <span class="fn">additionner</span><span class="op">(</span><span class="var">a</span><span class="op">,</span> <span class="var">b</span><span class="op">) {</span></span>
+<span class="cb-line">  <span class="kw">return</span> <span class="var">a</span> <span class="op">+</span> <span class="var">b</span><span class="op">;</span></span>
+<span class="cb-line"><span class="op">}</span></span>
+<span class="cb-line"></span>
+<span class="cb-line"><span class="fn">console</span><span class="op">.</span><span class="prop">log</span><span class="op">(</span><span class="fn">additionner</span><span class="op">(</span><span class="num">5</span><span class="op">,</span> <span class="num">3</span><span class="op">));</span>   <span class="cmt">// 8</span></span>
+<span class="cb-line"><span class="fn">console</span><span class="op">.</span><span class="prop">log</span><span class="op">(</span><span class="fn">additionner</span><span class="op">(</span><span class="num">10</span><span class="op">,</span> <span class="num">20</span><span class="op">));</span>  <span class="cmt">// 30</span></span>
+</div>
+<div class="explain-txt">
+  <b>Important :</b> <span class="highlight">return</span> renvoie la valeur et <b>termine</b> la fonction.<br>
+  Sans <span class="highlight">return</span>, la fonction ne renvoie rien (undefined).
+</div>`;
+      }
+    },
+    {
+      type:'try', title:'À toi de jouer !', badge:'Exercice',
+      editorId:'ed2',
+      defaultCode:`// Exercice : crée une fonction multiplier(a, b)
+// qui retourne le produit de a et b
+// Puis appelle-la avec plusieurs valeurs !
+
+function multiplier(a, b) {
+  // Écris ton code ici
+}
+
+console.log(multiplier(3, 4));   // doit afficher 12
+console.log(multiplier(5, 5));   // doit afficher 25
+console.log(multiplier(7, 8));   // doit afficher 56`,
+      content: function(){
+        return `<div class="explain-txt"><b>Consigne :</b> Complète la fonction <span class="highlight">multiplier(a, b)</span> pour qu'elle retourne le produit de a × b. Clique sur <b>Exécuter</b> pour tester !</div>`;
+      },
+      run: function(code){
+        const logs=[];
+        const c=new Function('__log',code.replace(/console\.log\(/g,'__log('));
+        try{c((...a)=>logs.push({t:'ok',v:a.map(x=>String(x)).join(' ')}));}
+        catch(e){logs.push({t:'err',v:'Erreur : '+e.message});}
+        return logs;
+      }
+    },
+    {
+      type:'correct', title:'Correction', badge:'Correction',
+      content: function(){
+        return `
+<div class="code-block">
+<span class="cb-label">Solution</span>
+<span class="cb-line"><span class="kw">function</span> <span class="fn">multiplier</span><span class="op">(</span><span class="var">a</span><span class="op">,</span> <span class="var">b</span><span class="op">) {</span></span>
+<span class="cb-line">  <span class="kw">return</span> <span class="var">a</span> <span class="op">*</span> <span class="var">b</span><span class="op">;</span>  <span class="cmt">// l'opérateur * = multiplication</span></span>
+<span class="cb-line"><span class="op">}</span></span>
+<span class="cb-line"></span>
+<span class="cb-line"><span class="fn">console</span><span class="op">.</span><span class="prop">log</span><span class="op">(</span><span class="fn">multiplier</span><span class="op">(</span><span class="num">3</span><span class="op">,</span> <span class="num">4</span><span class="op">));</span>  <span class="cmt">// 12</span></span>
+<span class="cb-line"><span class="fn">console</span><span class="op">.</span><span class="prop">log</span><span class="op">(</span><span class="fn">multiplier</span><span class="op">(</span><span class="num">5</span><span class="op">,</span> <span class="num">5</span><span class="op">));</span>  <span class="cmt">// 25</span></span>
+<span class="cb-line"><span class="fn">console</span><span class="op">.</span><span class="prop">log</span><span class="op">(</span><span class="fn">multiplier</span><span class="op">(</span><span class="num">7</span><span class="op">,</span> <span class="num">8</span><span class="op">));</span>  <span class="cmt">// 56</span></span>
+</div>
+<div class="explain-txt">
+  <b>✅ Les points clés à retenir :</b><br>
+  • <span class="highlight">function nom(a, b) { ... }</span> — créer la fonction<br>
+  • <span class="highlight">return a * b;</span> — renvoyer le résultat<br>
+  • <span class="highlight">multiplier(3, 4)</span> — appeler la fonction avec des valeurs<br>
+  • On peut appeler la même fonction autant de fois qu'on veut !
+</div>`;
+      }
+    },
+    {
+      type:'quiz', title:'Mini Quiz', badge:'Quiz',
+      q: 'Qu\'est-ce que fait le mot-clé return dans une fonction ?',
+      opts:['Il affiche le résultat dans la console','Il renvoie une valeur et termine la fonction','Il crée une nouvelle variable','Il recommence la fonction depuis le début'],
+      ans:1, expl:'✅ Exact ! <b>return</b> renvoie la valeur à l\'endroit où la fonction a été appelée, et arrête l\'exécution de la fonction.'
+    }
+  ]
+},
+{
+  id:3, icon:'🌐', color:'#dbeafe', iconColor:'#3b82f6',
+  tag:'Leçon 3', title:'Le DOM', sub:'Modifier ta page HTML avec JavaScript',
+  steps:[
+    {
+      type:'explain', title:'C\'est quoi le DOM ?', badge:'Explication',
+      content: function(){
+        return `
+<div class="explain-txt">
+  Le <b>DOM</b> (Document Object Model), c'est la façon dont JavaScript <b>voit ta page HTML</b>.<br><br>
+  Grâce au DOM, JavaScript peut <b>lire, modifier, ajouter ou supprimer</b> n'importe quel élément de ta page — sans la recharger !
+</div>
+<div class="meta-box">
+  <div class="meta-title">🌳 Métaphore</div>
+  Imagine que ta page HTML est un <b>arbre généalogique</b>.<br>
+  <b>&lt;html&gt;</b> est l'ancêtre, <b>&lt;body&gt;</b> est le parent, et chaque <b>&lt;h1&gt;</b>, <b>&lt;p&gt;</b>, <b>&lt;button&gt;</b> est un enfant.<br><br>
+  JavaScript peut accéder à n'importe quelle "personne" de cet arbre et la <b>modifier en direct</b> !
+</div>
+<div class="goal-box">
+  <b>🎯 Ce que tu vas apprendre :</b><br>
+  • Sélectionner un élément avec <span class="highlight">getElementById</span><br>
+  • Changer son texte avec <span class="highlight">textContent</span><br>
+  • Réagir à un clic avec <span class="highlight">addEventListener</span><br>
+  • Voir le résultat directement dans l'aperçu !
+</div>`;
+      }
+    },
+    {
+      type:'code', title:'HTML + JS : comment ça marche ensemble', badge:'Exemple',
+      content: function(){
+        return `
+<div class="explain-txt">Pour utiliser le DOM, il faut <b>d'abord un fichier HTML</b> avec des éléments, puis le <b>JavaScript qui les modifie</b> :</div>
+<div class="code-block">
+<span class="cb-label">index.html</span>
+<span class="cb-line"><span class="op">&lt;</span><span class="kw">h1</span> <span class="prop">id</span><span class="op">="</span><span class="str">titre</span><span class="op">"&gt;</span>Bonjour !<span class="op">&lt;/</span><span class="kw">h1</span><span class="op">&gt;</span></span>
+<span class="cb-line"><span class="op">&lt;</span><span class="kw">button</span> <span class="prop">id</span><span class="op">="</span><span class="str">monBouton</span><span class="op">"&gt;</span>Clique-moi !<span class="op">&lt;/</span><span class="kw">bouton</span><span class="op">&gt;</span></span>
+</div>
+<div class="code-block">
+<span class="cb-label">script.js</span>
+<span class="cb-line"><span class="cmt">// 1. Sélectionner les éléments</span></span>
+<span class="cb-line"><span class="kw">const</span> <span class="var">titre</span> <span class="op">=</span> <span class="fn">document</span><span class="op">.</span><span class="prop">getElementById</span><span class="op">(</span><span class="str">"titre"</span><span class="op">);</span></span>
+<span class="cb-line"><span class="kw">const</span> <span class="var">bouton</span> <span class="op">=</span> <span class="fn">document</span><span class="op">.</span><span class="prop">getElementById</span><span class="op">(</span><span class="str">"monBouton"</span><span class="op">);</span></span>
+<span class="cb-line"></span>
+<span class="cb-line"><span class="cmt">// 2. Modifier le texte</span></span>
+<span class="cb-line"><span class="var">titre</span><span class="op">.</span><span class="prop">textContent</span> <span class="op">=</span> <span class="str">"Bienvenue !"</span><span class="op">;</span></span>
+<span class="cb-line"></span>
+<span class="cb-line"><span class="cmt">// 3. Écouter un clic sur le bouton</span></span>
+<span class="cb-line"><span class="var">bouton</span><span class="op">.</span><span class="fn">addEventListener</span><span class="op">(</span><span class="str">"click"</span><span class="op">, </span><span class="kw">function</span><span class="op">() {</span></span>
+<span class="cb-line">  <span class="var">titre</span><span class="op">.</span><span class="prop">textContent</span> <span class="op">=</span> <span class="str">"Tu as cliqué !"</span><span class="op">;</span></span>
+<span class="cb-line">  <span class="var">titre</span><span class="op">.</span><span class="prop">style</span><span class="op">.</span><span class="prop">color</span> <span class="op">=</span> <span class="str">"purple"</span><span class="op">;</span></span>
+<span class="cb-line"><span class="op">});</span></span>
+</div>`;
+      }
+    },
+    {
+      type:'try', title:'Voici l\'exercice — avec aperçu en direct !', badge:'Exercice',
+      editorId:'ed3',
+      isDOM: true,
+      defaultCode:`<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 30px; background: #f0f4ff; }
+    h1 { color: #7c6af7; font-size: 28px; margin-bottom: 20px; }
+    button {
+      padding: 12px 28px; font-size: 16px; cursor: pointer;
+      background: #7c6af7; color: white; border: none; border-radius: 10px;
+    }
+    button:hover { background: #5b4fd4; }
+    #compteur { font-size: 18px; margin-top: 16px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <h1 id="message">Clique sur le bouton !</h1>
+  <button id="btn">Cliquer ici</button>
+  <p id="compteur">0 clic(s)</p>
+
+  <script>
+    let clics = 0;
+    const msg = document.getElementById("message");
+    const btn = document.getElementById("btn");
+    const cpt = document.getElementById("compteur");
+
+    btn.addEventListener("click", function() {
+      clics = clics + 1;
+      cpt.textContent = clics + " clic(s)";
+
+      // Essaie de changer ce texte !
+      msg.textContent = "Bravo, tu as cliqué !";
+      msg.style.color = "green";
+    });
+  <\/script>
+</body>
+</html>`,
+      content: function(){
+        return `<div class="explain-txt"><b>Consigne :</b> Ce code est <b>entièrement modifiable</b>. Essaie de changer le texte, les couleurs, ou le message qui s'affiche quand on clique. L'aperçu se met à jour en temps réel !</div>`;
+      }
+    },
+    {
+      type:'correct', title:'Correction & explications', badge:'Correction',
+      content: function(){
+        return `
+<div class="explain-txt">
+  <b>Ce que fait chaque ligne :</b>
+</div>
+<div class="code-block">
+<span class="cb-line"><span class="kw">let</span> <span class="var">clics</span> <span class="op">=</span> <span class="num">0</span><span class="op">;</span>  <span class="cmt">// compteur, commence à 0</span></span>
+<span class="cb-line"></span>
+<span class="cb-line"><span class="cmt">// Sélectionner les éléments HTML</span></span>
+<span class="cb-line"><span class="kw">const</span> <span class="var">msg</span> <span class="op">=</span> <span class="fn">document</span><span class="op">.</span><span class="prop">getElementById</span><span class="op">(</span><span class="str">"message"</span><span class="op">);</span></span>
+<span class="cb-line"><span class="kw">const</span> <span class="var">btn</span> <span class="op">=</span> <span class="fn">document</span><span class="op">.</span><span class="prop">getElementById</span><span class="op">(</span><span class="str">"btn"</span><span class="op">);</span></span>
+<span class="cb-line"></span>
+<span class="cb-line"><span class="cmt">// Écouter le clic</span></span>
+<span class="cb-line"><span class="var">btn</span><span class="op">.</span><span class="fn">addEventListener</span><span class="op">(</span><span class="str">"click"</span><span class="op">, </span><span class="kw">function</span><span class="op">() {</span></span>
+<span class="cb-line">  <span class="var">clics</span><span class="op">++;</span>           <span class="cmt">// clics = clics + 1</span></span>
+<span class="cb-line">  <span class="var">msg</span><span class="op">.</span><span class="prop">textContent</span> <span class="op">=</span> <span class="str">"Cliqué !"</span><span class="op">;</span>  <span class="cmt">// changer le texte</span></span>
+<span class="cb-line">  <span class="var">msg</span><span class="op">.</span><span class="prop">style</span><span class="op">.</span><span class="prop">color</span> <span class="op">=</span> <span class="str">"green"</span><span class="op">;</span>    <span class="cmt">// changer la couleur</span></span>
+<span class="cb-line"><span class="op">});</span></span>
+</div>
+<div class="explain-txt">
+  <b>✅ Les 3 étapes du DOM à retenir :</b><br>
+  1️⃣ <span class="highlight">getElementById("id")</span> — sélectionner<br>
+  2️⃣ <span class="highlight">.textContent = "..."</span> — modifier<br>
+  3️⃣ <span class="highlight">addEventListener("click", fn)</span> — réagir
+</div>`;
+      }
+    },
+    {
+      type:'quiz', title:'Mini Quiz', badge:'Quiz',
+      q: 'Comment change-t-on le texte d\'un élément HTML avec JavaScript ?',
+      opts:['element.text = "nouveau texte"','element.textContent = "nouveau texte"','element.change("nouveau texte")','document.write("nouveau texte")'],
+      ans:1, expl:'✅ Exact ! <b>textContent</b> lit ou modifie le texte d\'un élément. On peut aussi utiliser <b>innerHTML</b> si on veut insérer des balises HTML.'
+    }
+  ]
+}
+];
+
+let curLesson = 0;
+let openSteps = {};
+
+function buildNav(){
+  const c = document.getElementById('nbtns');
+  LESSONS.forEach((l,i)=>{
+    const b = document.createElement('button');
+    b.className = 'nbtn' + (i===0?' on':'');
+    b.innerHTML = `<span class="num">${l.id}</span>${l.title}`;
+    b.onclick = () => goLesson(i);
+    c.appendChild(b);
+  });
+}
+
+function goLesson(i){
+  curLesson = i;
+  document.querySelectorAll('.nbtn').forEach((b,j)=>b.classList.toggle('on',j===i));
+  document.querySelectorAll('.lecon').forEach((l,j)=>l.classList.toggle('on',j===i));
+}
+
+function buildLessons(){
+  const main = document.getElementById('main');
+  LESSONS.forEach((l,li)=>{
+    const div = document.createElement('div');
+    div.className = 'lecon' + (li===0?' on':'');
+    div.id = 'lecon'+li;
+
+    let html = `
+<div class="lhdr">
+  <div class="licon" style="background:${l.color};color:${l.iconColor}">${l.icon}</div>
+  <div class="linfo">
+    <div class="ltag">${l.tag}</div>
+    <div class="ltitle">${l.title}</div>
+    <div class="lsub">${l.sub}</div>
+  </div>
+</div>
+<div class="steps" id="steps${li}"></div>`;
+
+    div.innerHTML = html;
+    main.appendChild(div);
+    buildSteps(l, li);
+  });
+}
+
+function buildSteps(lesson, li){
+  const container = document.getElementById('steps'+li);
+  lesson.steps.forEach((step, si)=>{
+    const key = li+'-'+si;
+    const div = document.createElement('div');
+    div.className = 'step';
+
+    const badgeClass = {
+      explain:'badge-explain', code:'badge-code',
+      try:'badge-try', correct:'badge-correct', quiz:'badge-code'
+    }[step.type] || 'badge-code';
+
+    const icons = {explain:'💡',code:'👀',try:'✏️',correct:'✅',quiz:'🧩'};
+
+    div.innerHTML = `
+<div class="step-hdr" onclick="toggleStep('${key}',${li},${si})">
+  <div class="step-num">${si+1}</div>
+  <div class="step-title">${icons[step.type]} ${step.title}</div>
+  <span class="step-badge ${badgeClass}">${step.badge}</span>
+  <span class="step-arrow" id="arr${key}">▶</span>
+</div>
+<div class="step-body" id="body${key}"></div>`;
+
+    container.appendChild(div);
+  });
+
+  // Auto-open first step
+  setTimeout(()=>toggleStep(li+'-0', li, 0), 100);
+}
+
+function toggleStep(key, li, si){
+  const body = document.getElementById('body'+key);
+  const arr = document.getElementById('arr'+key);
+  const isOpen = body.classList.contains('open');
+
+  if(isOpen){
+    body.classList.remove('open');
+    arr.classList.remove('open');
+    return;
+  }
+
+  body.classList.add('open');
+  arr.classList.add('open');
+
+  if(body.dataset.built) return;
+  body.dataset.built = '1';
+
+  const step = LESSONS[li].steps[si];
+  let inner = '';
+
+  if(step.type === 'explain' || step.type === 'code' || step.type === 'correct'){
+    inner = step.content();
+  }
+  else if(step.type === 'try'){
+    if(step.isDOM){
+      inner = step.content() + `
+<div class="editor-wrap">
+  <textarea class="code-editor" id="${step.editorId}" rows="14" oninput="runDOM('${step.editorId}','prev${step.editorId}')" onkeydown="handleTab(event)">${step.defaultCode}</textarea>
+</div>
+<div class="run-row">
+  <button class="btn-run" onclick="runDOM('${step.editorId}','prev${step.editorId}')">Exécuter</button>
+  <button class="btn-reset" onclick="resetEditor('${step.editorId}','${li}','${si}')">↺ Reset</button>
+</div>
+<iframe class="preview-frame" id="prev${step.editorId}" sandbox="allow-scripts"></iframe>`;
+      setTimeout(()=>runDOM(step.editorId,'prev'+step.editorId), 200);
+    } else {
+      inner = step.content() + `
+<div class="editor-wrap">
+  <textarea class="code-editor" id="${step.editorId}" rows="10" onkeydown="handleTab(event)">${step.defaultCode}</textarea>
+</div>
+<div class="run-row">
+  <button class="btn-run" onclick="runJS('${step.editorId}','out${step.editorId}','${li}','${si}')">Exécuter</button>
+  <button class="btn-reset" onclick="resetEditor('${step.editorId}','${li}','${si}')">↺ Reset</button>
+</div>
+<div class="output-box" id="out${step.editorId}">
+  <div class="out-label">Résultat dans la console</div>
+  <div id="out${step.editorId}lines"></div>
+</div>`;
+    }
+  }
+  else if(step.type === 'quiz'){
+    inner = `
+<div class="quiz-q">${step.q}</div>
+<div class="quiz-opts">
+  ${step.opts.map((o,i)=>`<button class="qopt" id="qopt${key}${i}" onclick="doQuiz('${key}',${i},${step.ans},\`${step.expl.replace(/`/g,"'")}\`)">${o}</button>`).join('')}
+</div>
+<div class="quiz-fb" id="qfb${key}"></div>`;
+  }
+
+  body.innerHTML = inner;
+}
+
+function runJS(edId, outId, li, si){
+  const code = document.getElementById(edId).value;
+  const outBox = document.getElementById(outId);
+  const outLines = document.getElementById(outId+'lines');
+  const logs = [];
+  const fn = new Function('__log', code.replace(/console\.log\(/g,'__log('));
+  try{ fn((...a)=>logs.push({t:'ok',v:a.map(x=>String(x)).join(' ')})); }
+  catch(e){ logs.push({t:'err',v:'Erreur : '+e.message}); }
+  outLines.innerHTML = logs.map(l=>`<div class="out-line ${l.t}">${l.t==='ok'?'› ':'✗ '}${l.v}</div>`).join('');
+  outBox.classList.add('show');
+}
+
+function runDOM(edId, frameId){
+  const code = document.getElementById(edId).value;
+  const frame = document.getElementById(frameId);
+  if(frame) frame.srcdoc = code;
+}
+
+function resetEditor(edId, li, si){
+  const step = LESSONS[parseInt(li)].steps[parseInt(si)];
+  const el = document.getElementById(edId);
+  if(el) el.value = step.defaultCode;
+  const out = document.getElementById('out'+edId);
+  if(out){ out.classList.remove('show'); document.getElementById('out'+edId+'lines').innerHTML=''; }
+  if(step.isDOM) runDOM(edId,'prev'+edId);
+}
+
+function doQuiz(key, chosen, ans, expl){
+  const box = document.getElementById('qfb'+key);
+  if(box.classList.contains('ok')||box.classList.contains('ko')) return;
+  document.querySelectorAll(`[id^="qopt${key}"]`).forEach((b,i)=>{
+    b.disabled=true;
+    if(i===ans) b.classList.add('good');
+    if(i===chosen&&chosen!==ans) b.classList.add('bad');
+  });
+  box.innerHTML = chosen===ans ? '✅ '+expl : '❌ Pas tout à fait...<br>'+expl;
+  box.className = 'quiz-fb '+(chosen===ans?'ok':'ko');
+}
+
+function handleTab(e){
+  if(e.key!=='Tab'){return;}
+  e.preventDefault();
+  const el=e.target, s=el.selectionStart;
+  el.value=el.value.substring(0,s)+'  '+el.value.substring(el.selectionEnd);
+  el.selectionStart=el.selectionEnd=s+2;
+}
+
+buildNav();
+buildLessons();
+</script>
